@@ -26,7 +26,7 @@ app.set('trust proxy', 1);
 app.use(cors({ exposedHeaders: ['Content-Disposition'] }));
 app.use(helmet());
 app.use(limiter.general);
-app.use(timeout());
+app.use(timeout({ ms: 600000, onTimeout: (req, res) => res.status(503).json({ success: false, status: 503, message: 'Processing the request took too long.' }) }));
 app.use(express.static('public'));
 app.use(logger);
 
