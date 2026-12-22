@@ -2,9 +2,9 @@ process.loadEnvFile();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const timeout = require('./middlewares/timeout.js');
-const logger = require('./middlewares/morgan.js');
-const limiter = require('./middlewares/ratelimit.js');
+const timeout = require('./middleware/timeout.js');
+const logger = require('./middleware/morgan.js');
+const limiter = require('./middleware/ratelimit.js');
 const { version, homepage } = require('./package.json');
 
 // Routes
